@@ -1,0 +1,28 @@
+kind = "web"
+previewPath = "/"
+title = "Aapda Saathi"
+description = "Browser-first disaster preparedness for Pakistani families, in Urdu, Pashto and English: rainfall guidance, private family checklists, printable emergency cards and offline access."
+version = "1.0.0"
+id = "artifacts/aapda-saathi-web"
+router = "path"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 24911
+
+[services.development]
+run = "pnpm --filter @workspace/aapda-saathi-web run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/aapda-saathi-web", "run", "build" ]
+serve = "static"
+publicDir = "artifacts/aapda-saathi-web/dist/public"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "24911"
+BASE_PATH = "/"

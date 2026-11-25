@@ -5,12 +5,12 @@ A multilingual disaster-preparedness companion helping families in Pakistan prep
 ## Run & Operate
 
 - `pnpm --filter @workspace/api-server run dev` — run the API server (port 5000)
-- `pnpm --filter @workspace/aapda-saathi run dev` — mobile preview, managed workflow supplies the port and preview domain
+- `pnpm --filter @workspace/aapda-saathi-web run dev` — primary browser preview; managed workflow supplies the port and base path
 - `pnpm run typecheck` — full typecheck across all packages
 - `pnpm run build` — typecheck + build all packages
 - `pnpm --filter @workspace/api-spec run codegen` — regenerate API hooks and Zod schemas from the OpenAPI spec
 - `pnpm --filter @workspace/db run push` — push DB schema changes (dev only)
-- AI plan service requires the Replit-managed OpenAI integration. Do not expose its server credentials in the mobile app.
+- AI plan service requires the Replit-managed OpenAI integration. Do not expose its server credentials in the browser.
 - No database is used for Aapda Saathi.
 
 ## Stack
@@ -24,7 +24,8 @@ A multilingual disaster-preparedness companion helping families in Pakistan prep
 
 ## Where things live
 
-- `artifacts/aapda-saathi/` — Expo app, native and browser previews
+- `artifacts/aapda-saathi-web/` — primary Vite/React browser app at `/`
+- `artifacts/aapda-saathi/` — original mobile code retained separately at `/native`; not the active preview
 - `artifacts/api-server/src/routes/family-plan.ts` — stateless personalised plan generation
 - `lib/api-spec/openapi.yaml` — source of truth for the plan API; regenerate clients after changes
 
@@ -32,7 +33,7 @@ A multilingual disaster-preparedness companion helping families in Pakistan prep
 
 - Keep plans and checkbox progress on the user's device, without accounts or server-side persistence. **Why:** the user explicitly requested no login or database yet.
 - Treat seven-day rainfall totals as a preparation heuristic, never as an official flood prediction or guarantee of safety. **Why:** river flows, drainage, terrain and upstream conditions are not captured by local rainfall alone.
-- Preserve both native mobile previews and browser support. **Why:** the selected output is mobile, and the product brief also requests installable offline web use.
+- The primary product must be standard Vite/React, not Expo or React Native. **Why:** the user explicitly requested a browser app after private preview blocked the mobile build. Keep browser routing at `/`.
 - Family adults, children and elderly counts are separate age groups; disability can overlap them. **Why:** adding accessibility needs must not double-count household members.
 
 ## Product
@@ -47,6 +48,7 @@ A multilingual disaster-preparedness companion helping families in Pakistan prep
 - Calm, trustworthy blue and white; red reserved for emergencies.
 - Large tap targets and readable Noto Naskh Arabic for Urdu and Pashto.
 - No login or database in the initial product scope.
+- Do not use Expo or React Native for the browser app.
 
 ## Gotchas
 
