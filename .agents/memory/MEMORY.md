@@ -1,0 +1,1 @@
+- [Expo web document compatibility](expo-web-document.md) — SDK 58 custom HTML must preserve server-injected scripts and styles; a successful export alone does not prove hydration works.

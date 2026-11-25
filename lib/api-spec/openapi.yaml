@@ -1,0 +1,126 @@
+openapi: 3.1.0
+info:
+  # Do not change the title, if the title changes, the import paths will be broken
+  title: Api
+  version: 0.1.0
+  description: API specification
+servers:
+  - url: /api
+    description: Base API path
+tags:
+  - name: health
+    description: Health operations
+paths:
+  /family-plan:
+    post:
+      operationId: generateFamilyPlan
+      tags: [preparedness]
+      summary: Generate a personalised emergency checklist without storing family data
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/FamilyProfile"
+      responses:
+        "200":
+          description: Personalised plan in the requested language
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/FamilyPlan"
+        "400":
+          description: Invalid family details
+        "429":
+          description: Too many requests
+        "503":
+          description: Plan generation temporarily unavailable
+  /healthz:
+    get:
+      operationId: healthCheck
+      tags: [health]
+      summary: Health check
+      description: Returns server health status
+      responses:
+        "200":
+          description: Healthy
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/HealthStatus"
+components:
+  schemas:
+    FamilyProfile:
+      type: object
+      additionalProperties: false
+      required: [adults, children, elderly, disabled, pets, floor, hazard, language]
+      properties:
+        adults:
+          type: integer
+          minimum: 0
+          maximum: 30
+        children:
+          type: integer
+          minimum: 0
+          maximum: 30
+        elderly:
+          type: integer
+          minimum: 0
+          maximum: 30
+        disabled:
+          type: integer
+          minimum: 0
+          maximum: 30
+        pets:
+          type: integer
+          minimum: 0
+          maximum: 30
+        floor:
+          type: integer
+          minimum: 0
+          maximum: 50
+        hazard:
+          type: string
+          enum: [flood, earthquake, both]
+        language:
+          type: string
+          enum: [en, ur, ps]
+    FamilyPlan:
+      type: object
+      required: [id, language, hazard, createdAt, sections]
+      properties:
+        id:
+          type: string
+        language:
+          type: string
+          enum: [en, ur, ps]
+        hazard:
+          type: string
+          enum: [flood, earthquake, both]
+        createdAt:
+          type: string
+        sections:
+          type: array
+          items:
+            $ref: "#/components/schemas/PlanSection"
+    PlanSection:
+      type: object
+      required: [key, title, items]
+      properties:
+        key:
+          type: string
+          enum: [goBag, evacuation, meetingPoint, communication]
+        title:
+          type: string
+        items:
+          type: array
+          items:
+            type: string
+    HealthStatus:
+      type: object
+      properties:
+        status:
+          type: string
+      required:
+        - status
+

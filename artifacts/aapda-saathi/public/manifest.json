@@ -1,0 +1,15 @@
+{
+  "name": "Aapda Saathi",
+  "short_name": "Aapda Saathi",
+  "description": "Flood and earthquake preparedness for families in Pakistan",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#F3F7FB",
+  "theme_color": "#1D5FA8",
+  "lang": "ur",
+  "dir": "auto",
+  "icons": [
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
+  ]
+}

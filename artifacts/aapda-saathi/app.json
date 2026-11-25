@@ -1,0 +1,37 @@
+{
+  "expo": {
+    "name": "Aapda Saathi",
+    "slug": "aapda-saathi",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/images/saathi-icon.png",
+    "scheme": "aapda-saathi",
+    "userInterfaceStyle": "light",
+    "ios": {
+      "supportsTablet": false
+    },
+    "android": {},
+    "web": {
+      "favicon": "./assets/images/saathi-icon.png",
+      "output": "static",
+      "name": "Aapda Saathi",
+      "shortName": "Aapda Saathi",
+      "themeColor": "#1D5FA8",
+      "backgroundColor": "#F3F7FB",
+      "lang": "ur"
+    },
+    "plugins": [
+      "expo-router",
+      "expo-sharing"
+    ],
+    "experiments": {
+      "typedRoutes": true,
+      "reactCompiler": true
+    },
+    "splash": {
+      "image": "./assets/images/saathi-icon.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#F3F7FB"
+    }
+  }
+}
