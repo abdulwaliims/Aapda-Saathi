@@ -1,1 +1,2 @@
 - [Expo web document compatibility](expo-web-document.md) — SDK 58 custom HTML must preserve server-injected scripts and styles; a successful export alone does not prove hydration works.
+- [Production query context](production-query-context.md) — pnpm React peer variants can split React Query contexts only in production; verify the built bundle, not just Vite dev.

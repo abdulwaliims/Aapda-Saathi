@@ -78,11 +78,20 @@ export function validPlan(p: unknown): p is FamilyPlan {
 export function readPlanRecord(): PlanRecord | null {
   const v = readRaw<unknown>(K.plan);
   if (v == null) return null;
+  if (typeof v !== 'object' || Array.isArray(v)) throw new StorageFail('corrupt');
   const o = v as Record<string, unknown>;
-  if (validPlan(o.plan) && validProfile(o.profile)) return { plan: o.plan, profile: o.profile };
-  if (validPlan(o)) {
-    const legacyProfile = readRaw<unknown>('as.profile');
-    if (validProfile(legacyProfile)) return { plan: o, profile: legacyProfile };
+  const plan = validPlan(o.plan) ? o.plan : validPlan(o) ? o : null;
+  if (plan) {
+    // The original app saved ProfileDraft without a language. The generated
+    // plan, not the current interface language, is authoritative for that field.
+    const profile = o.profile ?? readRaw<unknown>('as.profile');
+    if (profile && typeof profile === 'object' && !Array.isArray(profile)) {
+      const candidate = {
+        ...profile,
+        language: (profile as Record<string, unknown>).language ?? plan.language,
+      };
+      if (validProfile(candidate)) return { plan, profile: candidate };
+    }
   }
   throw new StorageFail('corrupt');
 }
