@@ -26,6 +26,12 @@ app.use(
   }),
 );
 app.use(cors());
+// Both the service-prefix probe and the explicit readiness URL must work.
+// Keep probes independent of request parsing and external AI services.
+app.get(["/", "/api", "/api/healthz"], (_req, res) => {
+  res.setHeader("Cache-Control", "no-store");
+  res.status(200).json({ status: "ok" });
+});
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 

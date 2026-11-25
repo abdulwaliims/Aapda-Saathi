@@ -4,7 +4,7 @@ A multilingual disaster-preparedness companion helping families in Pakistan prep
 
 ## Run & Operate
 
-- `pnpm --filter @workspace/api-server run dev` — run the API server (port 5000)
+- `pnpm --filter @workspace/api-server run dev` — run the API server (managed port 8080, bound to `0.0.0.0`)
 - `pnpm --filter @workspace/aapda-saathi-web run dev` — primary browser preview; managed workflow supplies the port and base path
 - `pnpm run typecheck` — full typecheck across all packages
 - `pnpm run build` — typecheck + build all packages
@@ -49,6 +49,7 @@ A multilingual disaster-preparedness companion helping families in Pakistan prep
 - Large tap targets and readable Noto Naskh Arabic for Urdu and Pashto.
 - No login or database in the initial product scope.
 - Do not use Expo or React Native for the browser app.
+- Keep the original mobile artifact development-only, without production build/run commands. Publishing must start only the browser app and its API, not the retained Expo server.
 
 ## Gotchas
 

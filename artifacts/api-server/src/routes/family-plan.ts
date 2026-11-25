@@ -1,7 +1,6 @@
 import { Router } from "express";
 import { randomUUID } from "node:crypto";
 import { GenerateFamilyPlanBody, GenerateFamilyPlanResponse } from "@workspace/api-zod";
-import { openai } from "@workspace/integrations-openai-ai-server";
 
 const router = Router();
 // Only anonymous request counters are kept, never profiles or generated plans.
@@ -34,6 +33,9 @@ router.post("/family-plan", async (req, res) => {
   activeRequests++;
   res.setHeader("Cache-Control", "no-store");
   try {
+    // Missing AI configuration must fail this request, not crash the server
+    // before it can listen and answer startup probes.
+    const { openai } = await import("@workspace/integrations-openai-ai-server");
     const language = { en: "English", ur: "Urdu", ps: "Pashto" }[profile.language];
     const result = await openai.chat.completions.create({
       model: "gpt-5.4-mini",
